@@ -1,0 +1,6 @@
+{
+  "name": "Lume",
+  "description": "Lê o rótulo. Vê a verdade. App gratuita para compreender rótulos de alimentos, aditivos, Nutri-Score 2023 e NOVA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
