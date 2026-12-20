@@ -106,7 +106,7 @@ fun SearchScreen(
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
-                placeholder = { Text(s.searchPlaceholder) },
+                placeholder = { Text(if (tab == 0) { if (s.language.toString().startsWith("PT", ignoreCase = true)) "Pesquisar produto ou marca" else "Search product or brand" } else s.searchPlaceholder) },
                 leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
                 trailingIcon = {
                     if (query.isNotEmpty()) {
@@ -118,7 +118,7 @@ fun SearchScreen(
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = {
-                    if (tab == 1 && query.trim().length >= 2) onSearchProducts(query)
+                    if (tab == 0 && query.trim().length >= 2) onSearchProducts(query)
                 }),
                 shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth().testTag("search_input")
@@ -127,19 +127,19 @@ fun SearchScreen(
                 Tab(
                     selected = tab == 0,
                     onClick = { tab = 0 },
-                    text = { Text("${s.tabAdditives} (${additives.size})") },
-                    modifier = Modifier.testTag("search_tab_additives")
+                    text = { Text(s.tabProducts) },
+                    modifier = Modifier.testTag("search_tab_products")
                 )
                 Tab(
                     selected = tab == 1,
                     onClick = { tab = 1 },
-                    text = { Text(s.tabProducts) },
-                    modifier = Modifier.testTag("search_tab_products")
+                    text = { Text("${s.tabAdditives} (${additives.size})") },
+                    modifier = Modifier.testTag("search_tab_additives")
                 )
             }
         }
 
-        if (tab == 0) {
+        if (tab == 1) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(
