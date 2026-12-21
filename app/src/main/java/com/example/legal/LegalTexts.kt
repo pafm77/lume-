@@ -5,97 +5,71 @@ import com.example.domain.model.AppLanguage
 object LegalTexts {
     fun privacyPolicy(lang: AppLanguage): String = if (lang == AppLanguage.EN) {
         """
-Lume — Privacy Policy (GDPR Compliant)
-Last updated: January 2026
+Lume · Privacy policy
+Test version dated 19 December 2026. Lume requires no account and uses no ads or trackers. Hosting or network services may receive technical data such as IP address when serving the app.
 
-1. Zero Tracking & Data Minimization
-Lume is free, ad-free, and contains no analytics trackers, behavioral profiling, or advertising SDKs. No account is required to scan, search, or compare products.
+On this device
+With your explicit consent, the optional profile uses allergies, intolerances, diet and selected mode to tailor alerts. These details may reveal health information. Lume keeps your profile, history and favourites locally on this device (Android DataStore and Room) and does not send them to Open Food Facts. Others with access to this device may see them.
 
-2. Local-Only Health & Profile Data
-All sensitive preferences — including allergies, intolerances, diets, Kids Mode, and Pregnancy/Breastfeeding Mode — are stored exclusively on your device using Android DataStore and Room. This data never leaves your phone and is never sent to Lume servers.
+View and change your profile in the app. To withdraw consent and delete everything, clear local data in Settings or clear the app’s storage / uninstall it. Until then, data and cached files may remain on the device. Withdrawal does not affect previous use.
 
-3. Camera & On-Device OCR
-Camera access is used solely in real time on your device (via Google ML Kit) to decode barcodes and recognize ingredient text. Images scanned in Barcode or OCR mode are not uploaded or retained remotely.
+Camera and external requests
+Text recognition (OCR) runs on your device (Google ML Kit) and may make mistakes. Always check the text. You can revoke camera access in Android system settings. Looking up products or alternatives sends the barcode or category and technical details like your IP to Open Food Facts. External sites apply their own policies.
 
-4. Network Requests
-When you look up a barcode, search foods, or request healthier alternatives, Lume sends only the barcode or search query directly to the public Open Food Facts API.
+Public contributions
+Only separately authorised photos are sent for publication. Clearing your device does not delete public contributions. To manage them, see Open Food Facts (https://world.openfoodfacts.org/terms-of-use).
 
-5. Community Contributions (Optional & Explicit Consent)
-If you choose to submit photos or product details to Open Food Facts, those photos and data become publicly available under the Open Database License (ODbL). You must provide explicit consent before submitting. Never include faces or personal data.
-
-6. Your Rights Under GDPR
-You can export, view, or permanently delete all local history, favorites, and profile settings at any time inside Settings > "Clear local history & profile", or by uninstalling the app.
-
-7. Not a Medical Device
-Lume provides educational information only and is not a medical device, diagnostic tool, or personalized nutrition prescription.
+Your rights under GDPR
+Where applicable, you may request access, correction, deletion, restriction or portability and complain to CNPD (https://www.cnpd.pt/).
+GDPR (2016/679): https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679
+The operator, contact details and technical log retention periods must be specified before public launch.
         """.trimIndent()
     } else {
         """
-Lume — Política de Privacidade (RGPD)
-Última atualização: Janeiro de 2026
+Lume · Política de privacidade
+Versão de teste de 19 de dezembro de 2026. A Lume funciona sem conta, publicidade ou rastreadores. Os serviços de alojamento ou rede podem receber dados técnicos, como o endereço IP, ao servir pedidos da aplicação.
 
-1. Zero rastreadores e minimização de dados
-A Lume é gratuita, sem publicidade e sem rastreadores, perfis comerciais ou SDKs de anúncios. Não é necessária qualquer conta para digitalizar, pesquisar ou comparar produtos.
+Neste dispositivo
+Com o teu consentimento explícito, o perfil opcional usa alergias, intolerâncias, dieta e modo escolhido para adaptar os avisos. Estes dados podem revelar informação de saúde. A Lume mantém o perfil, histórico e favoritos localmente neste dispositivo (Android DataStore e Room), sem os enviar ao Open Food Facts. Outras pessoas com acesso ao dispositivo podem vê-los.
 
-2. Perfil e dados sensíveis só no dispositivo
-Todas as preferências — incluindo alergias, intolerâncias, dietas, Modo Crianças e Modo Grávidas/Amamentação — ficam guardadas exclusivamente no seu telemóvel através de armazenamento local (Android DataStore e Room). Estes dados nunca saem do dispositivo.
+Consulta e altera o perfil na aplicação. Para retirar o consentimento e eliminar tudo, apaga os dados locais nas Definições ou limpa o armazenamento/desinstala a aplicação. Até lá, os dados e os ficheiros em cache podem permanecer no dispositivo. A retirada não afeta a utilização anterior.
 
-3. Câmara e OCR no próprio telemóvel
-A câmara é utilizada apenas localmente no dispositivo (via Google ML Kit) para ler códigos de barras e reconhecer texto de rótulos. As imagens do leitor não são enviadas nem guardadas em servidores.
+Câmara e pedidos externos
+A leitura automática de texto (OCR) decorre no dispositivo (Google ML Kit) e pode falhar. Confere sempre o texto. Podes retirar a permissão de câmara nas definições do Android. A consulta de produtos ou alternativas comunica o código ou a categoria e dados técnicos como o IP ao Open Food Facts. Abrir uma ligação externa aplica as regras do respetivo site.
 
-4. Pedidos de rede
-Ao pesquisar um código de barras, um alimento ou alternativas mais saudáveis, a app envia apenas o código ou termo de pesquisa diretamente para a API pública do Open Food Facts.
+Contribuições públicas
+Só com autorização específica são enviadas fotos para publicação. Limpar o dispositivo não elimina contribuições públicas. Para as gerir, consulta Open Food Facts (https://world.openfoodfacts.org/terms-of-use).
 
-5. Contribuições da comunidade (opcional e com consentimento)
-Se optar por submeter fotos ou dados de um produto para o Open Food Facts, essas informações tornam-se públicas sob a licença Open Database License (ODbL). O envio exige consentimento explícito prévio. Nunca inclua rostos ou dados pessoais nas fotografias.
-
-6. Os seus direitos ao abrigo do RGPD
-Pode eliminar permanentemente todo o histórico local, favoritos e perfil em qualquer altura em Definições > "Apagar histórico e perfil locais", ou desinstalando a aplicação.
-
-7. Não é um dispositivo médico
-A Lume disponibiliza apenas informação educativa. Não constitui dispositivo médico, diagnóstico nem prescrição nutricional.
+Os teus direitos (RGPD)
+Podes pedir acesso, retificação, apagamento, limitação ou portabilidade, quando aplicável, e reclamar junto da CNPD (https://www.cnpd.pt/).
+RGPD (2016/679): https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32016R0679
+Antes do lançamento público falta identificar a entidade responsável, o contacto e os prazos dos registos técnicos do alojamento.
         """.trimIndent()
     }
 
     fun termsOfUse(lang: AppLanguage): String = if (lang == AppLanguage.EN) {
         """
-Lume — Terms of Use
-Last updated: January 2026
+Lume · Terms of use
+Free test version dated 19 December 2026. Educational information. It does not replace advice from a healthcare professional.
 
-1. Educational Purpose
-Lume helps consumers understand food labels, additives, Nutri-Score (2023), and NOVA classification. Information is educational and does not replace advice from a physician or registered dietitian.
+Lume explains labels. It does not diagnose, prescribe diets or act as a medical device. Use child mode with an adult. Community data may be incomplete or outdated. Always verify ingredients, allergens and traces on the pack. No alert does not guarantee safety.
 
-2. Data Accuracy & Open Food Facts (ODbL)
-Product details are sourced from Open Food Facts, an open collaborative database licensed under ODbL. Although Lume applies the official 2023 Nutri-Score algorithm locally when needed and transparently flags estimated NOVA levels, manufacturers may change recipes at any time. Always verify the physical package label, especially for allergies.
+Public contributions
+Only submit your own photos that you have permission to share. Exclude faces, names, addresses, receipts and other personal data. Check every image before consenting. Published photos and data may be copied and reused, including commercially, under the terms of Open Food Facts (https://world.openfoodfacts.org/terms-of-use). Database under ODbL (https://opendatacommons.org/licenses/odbl/1-0/). Photos under CC BY-SA. Follow each licence’s attribution and share-alike requirements. Third parties may hold rights to the packaging.
 
-3. Curated Additives Database
-Additive explanations are stored in a curated JSON file citing verifiable public authorities (EFSA, WHO/JECFA, European Commission, ASAE, DGS, PubMed). They are not generated on the fly by generative AI.
-
-4. Community Submissions
-By submitting a product or photo to Open Food Facts, you confirm you hold the right to share those images, that they contain no personal data or faces, and that you agree to release them under the ODbL license.
-
-5. Special Modes (Children & Pregnancy)
-Warnings shown in Kids Mode and Pregnancy/Breastfeeding Mode summarize official public health guidance (DGS, EFSA, WHO). Always consult a qualified healthcare professional for individual needs.
+External services may be unavailable. Trademarks belong to their owners. Your statutory consumer rights are preserved.
         """.trimIndent()
     } else {
         """
-Lume — Termos de Utilização
-Última atualização: Janeiro de 2026
+Lume · Termos de utilização
+Versão de teste gratuita de 19 de dezembro de 2026. Informação educativa. Não substitui aconselhamento de um profissional de saúde.
 
-1. Finalidade educativa
-A Lume ajuda os consumidores a compreender rótulos de alimentos, aditivos, Nutri-Score (2023) e classificação NOVA. Toda a informação é educativa e não substitui o aconselhamento de um médico ou nutricionista.
+A Lume explica rótulos. Não diagnostica, prescreve dietas nem funciona como dispositivo médico. Usa o modo crianças com um adulto. Os dados comunitários podem estar incompletos ou desatualizados. Confirma sempre ingredientes, alergénios e vestígios na embalagem. A ausência de alerta não garante segurança.
 
-2. Exatidão dos dados e Open Food Facts (ODbL)
-Os dados dos produtos provêm do Open Food Facts, base colaborativa aberta sob licença ODbL. Quando falta a nota oficial, a Lume calcula localmente o Nutri-Score 2023 ou estima a NOVA com indicação explícita. Os fabricantes podem alterar receitas sem aviso prévio: confirme sempre o rótulo físico, especialmente em caso de alergia.
+Contribuições públicas
+Envia apenas fotografias tuas que possas partilhar. Exclui rostos, nomes, moradas, recibos e outros dados pessoais. Confere cada imagem antes de dar consentimento. Fotos e dados publicados podem ser copiados e reutilizados, inclusive comercialmente, segundo as condições do Open Food Facts (https://world.openfoodfacts.org/terms-of-use). Base de dados sob ODbL (https://opendatacommons.org/licenses/odbl/1-0/). Fotografias sob CC BY-SA. A reutilização exige atribuição e partilha nas mesmas condições, conforme a licença. Os direitos sobre as embalagens podem pertencer a terceiros.
 
-3. Base curada de aditivos
-As fichas de aditivos encontram-se num ficheiro JSON curado com fontes verificáveis (EFSA, OMS/JECFA, Comissão Europeia, ASAE, DGS, PubMed) e não são geradas em tempo real por IA.
-
-4. Contribuições da comunidade
-Ao enviar um produto ou foto para o Open Food Facts, declara que pode partilhar as imagens, que estas não contêm rostos nem dados pessoais, e aceita publicá-las sob a licença ODbL.
-
-5. Modos especiais (Crianças e Grávidas)
-Os avisos dos modos Crianças e Grávidas/Amamentação resumem orientações oficiais de saúde pública (DGS, EFSA, OMS). Consulte sempre o médico ou nutricionista para decisões individuais.
+Os serviços externos podem falhar. As marcas pertencem aos respetivos titulares. Estas condições preservam os direitos legais obrigatórios do consumidor.
         """.trimIndent()
     }
 

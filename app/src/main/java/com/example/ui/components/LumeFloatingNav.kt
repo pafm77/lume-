@@ -42,12 +42,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.theme.LocalLumeThemeExtras
-import com.example.ui.theme.LumeBorderDark
-import com.example.ui.theme.LumeFlameAmber
-import com.example.ui.theme.LumePlum
-import com.example.ui.theme.LumePlumCard
-import com.example.ui.theme.LumePlumTextDark
-import com.example.ui.theme.LumeWhite
 
 /**
  * Extra bottom clearance (in dp) for scrollable top-level screens so the last item
@@ -62,6 +56,11 @@ data class FloatingNavDestination(
     val unselectedIcon: ImageVector
 )
 
+/**
+ * Floating mobile navigation pill styled verbatim after Lume v0.4 CSS:
+ * - Light: #FFFFFF bg, #EDDFDF border, active pill #F9E9EC with #64173C icon & bold text
+ * - Dark: #292A2E bg, #404146 border, active pill #453B2B with #FFBF59 icon & bold text
+ */
 @Composable
 fun LumeFloatingBottomBar(
     items: List<FloatingNavDestination>,
@@ -69,9 +68,9 @@ fun LumeFloatingBottomBar(
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isDark = LocalLumeThemeExtras.current.isDark
-    val containerColor = if (isDark) LumePlumCard.copy(alpha = 0.96f) else LumePlum.copy(alpha = 0.97f)
-    val borderColor = if (isDark) LumeBorderDark else LumeFlameAmber.copy(alpha = 0.22f)
+    val extras = LocalLumeThemeExtras.current
+    val containerColor = extras.navBg
+    val borderColor = MaterialTheme.colorScheme.outline
 
     Box(
         modifier = modifier
@@ -84,11 +83,11 @@ fun LumeFloatingBottomBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .widthIn(max = 520.dp),
-            shape = RoundedCornerShape(30.dp),
+            shape = RoundedCornerShape(32.dp),
             color = containerColor,
             border = BorderStroke(1.dp, borderColor),
-            shadowElevation = 14.dp,
-            tonalElevation = 8.dp
+            shadowElevation = if (extras.isDark) 10.dp else 8.dp,
+            tonalElevation = 0.dp
         ) {
             Row(
                 modifier = Modifier
@@ -118,13 +117,14 @@ private fun FloatingNavItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val extras = LocalLumeThemeExtras.current
     val pillColor by animateColorAsState(
-        targetValue = if (isSelected) LumeFlameAmber else Color.Transparent,
+        targetValue = if (isSelected) extras.navActive else Color.Transparent,
         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
         label = "floating_nav_pill"
     )
     val contentColor by animateColorAsState(
-        targetValue = if (isSelected) LumePlumTextDark else LumeWhite.copy(alpha = 0.78f),
+        targetValue = if (isSelected) extras.brandAccent else MaterialTheme.colorScheme.onSurfaceVariant,
         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
         label = "floating_nav_content"
     )
@@ -134,7 +134,7 @@ private fun FloatingNavItem(
     Box(
         modifier = modifier
             .height(54.dp) // >= 48.dp touch target
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(25.dp))
             .background(pillColor)
             .clickable(
                 interactionSource = interactionSource,
@@ -151,7 +151,7 @@ private fun FloatingNavItem(
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+            verticalArrangement = Arrangement.spacedBy(3.dp)
         ) {
             Icon(
                 imageVector = if (isSelected) item.selectedIcon else item.unselectedIcon,

@@ -15,10 +15,10 @@ import androidx.compose.ui.unit.dp
 private val ColorErrorDark = Color(0xFFFFB4AB)
 
 private val LumeDarkColorScheme = darkColorScheme(
-    primary = LumeFlameAmber,
+    primary = LumeGoldDark,
     onPrimary = LumePlumTextDark,
-    primaryContainer = LumePlumCard,
-    onPrimaryContainer = LumeFlameAmber,
+    primaryContainer = LumeActiveDark,
+    onPrimaryContainer = LumeGoldDark,
     secondary = LumeFlameOrange,
     onSecondary = LumePlumTextDark,
     secondaryContainer = LumePlumMuted,
@@ -27,14 +27,14 @@ private val LumeDarkColorScheme = darkColorScheme(
     onTertiary = LumePlumTextDark,
     background = LumePlumDark,
     onBackground = LumeTextPrimaryDark,
-    surface = LumePlumDark,
+    surface = LumePlumElevated,
     onSurface = LumeTextPrimaryDark,
-    surfaceVariant = LumePlumCard,
+    surfaceVariant = LumePlumElevated,
     onSurfaceVariant = LumeTextSecondaryDark,
     surfaceContainerLowest = LumePlumDark,
     surfaceContainerLow = LumePlumElevated,
-    surfaceContainer = LumePlumCard,
-    surfaceContainerHigh = LumePlumMuted,
+    surfaceContainer = LumePlumMuted,
+    surfaceContainerHigh = LumeActiveDark,
     outline = LumeBorderDark,
     outlineVariant = LumePlumMuted,
     error = ColorErrorDark,
@@ -44,24 +44,24 @@ private val LumeDarkColorScheme = darkColorScheme(
 private val LumeLightColorScheme = lightColorScheme(
     primary = LumePlum,
     onPrimary = LumeWhite,
-    primaryContainer = LumeFlameAmber,
-    onPrimaryContainer = LumePlumTextDark,
+    primaryContainer = LumeActiveLight,
+    onPrimaryContainer = LumeBrandLight,
     secondary = LumeFlameOrange,
     onSecondary = LumePlumTextDark,
     secondaryContainer = LumeCreamAlt,
-    onSecondaryContainer = LumePlum,
+    onSecondaryContainer = LumeBrandLight,
     tertiary = LumeFlameCoral,
     onTertiary = LumeWhite,
     background = LumeCream,
     onBackground = LumeTextPrimaryLight,
-    surface = LumeCream,
+    surface = LumeWhite,
     onSurface = LumeTextPrimaryLight,
     surfaceVariant = LumeWhite,
     onSurfaceVariant = LumeTextSecondaryLight,
     surfaceContainerLowest = LumeWhite,
     surfaceContainerLow = LumeWhite,
     surfaceContainer = LumeCreamAlt,
-    surfaceContainerHigh = LumeCreamAlt,
+    surfaceContainerHigh = LumeActiveLight,
     outline = LumeBorderLight,
     outlineVariant = LumeCreamAlt,
     error = StatusCaution,
@@ -69,14 +69,19 @@ private val LumeLightColorScheme = lightColorScheme(
 )
 
 val LumeShapes = Shapes(
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(18.dp),
+    small = RoundedCornerShape(14.dp),
+    medium = RoundedCornerShape(20.dp),
     large = RoundedCornerShape(24.dp),
     extraLarge = RoundedCornerShape(32.dp)
 )
 
 data class LumeThemeExtras(
     val isDark: Boolean,
+    val brandAccent: Color = LumeBrandLight,
+    val activeContainer: Color = LumeActiveLight,
+    val navBg: Color = LumeWhite,
+    val navActive: Color = LumeNavActiveLight,
+    val softSurface: Color = LumeCreamAlt,
     val flameAmber: Color = LumeFlameAmber,
     val flameOrange: Color = LumeFlameOrange,
     val flameCoral: Color = LumeFlameCoral,
@@ -93,9 +98,32 @@ fun LumeTheme(
 ) {
     val colorScheme = if (darkTheme) LumeDarkColorScheme else LumeLightColorScheme
     val typography = buildLumeTypography(fontScale.coerceIn(0.85f, 1.35f))
+    val extras = if (darkTheme) {
+        LumeThemeExtras(
+            isDark = true,
+            brandAccent = LumeGoldDark,
+            activeContainer = LumeActiveDark,
+            navBg = LumeNavBgDark,
+            navActive = LumeNavActiveDark,
+            softSurface = LumePlumMuted,
+            flameAmber = LumeGoldDark,
+            onFlameAccent = LumePlumTextDark
+        )
+    } else {
+        LumeThemeExtras(
+            isDark = false,
+            brandAccent = LumeBrandLight,
+            activeContainer = LumeActiveLight,
+            navBg = LumeWhite,
+            navActive = LumeNavActiveLight,
+            softSurface = LumeCreamAlt,
+            flameAmber = LumeFlameAmber,
+            onFlameAccent = LumeTextPrimaryLight
+        )
+    }
 
     CompositionLocalProvider(
-        LocalLumeThemeExtras provides LumeThemeExtras(isDark = darkTheme)
+        LocalLumeThemeExtras provides extras
     ) {
         MaterialTheme(
             colorScheme = colorScheme,

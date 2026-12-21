@@ -16,6 +16,7 @@ import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -33,6 +34,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -40,11 +42,14 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DocumentScanner
 import androidx.compose.material.icons.rounded.CameraAlt
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.ChildCare
 import androidx.compose.material.icons.rounded.PregnantWoman
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -59,12 +64,15 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -73,6 +81,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.example.R
 import com.example.domain.model.AppLanguage
 import com.example.domain.model.FoodProduct
 import com.example.domain.model.UserProfile
@@ -80,14 +89,17 @@ import com.example.i18n.lumeStrings
 import com.example.ui.components.EducationalDisclaimerBanner
 import com.example.ui.components.LocalFloatingNavBottomPadding
 import com.example.ui.components.LumeAccentBadge
-import com.example.ui.components.LumeFlameDivider
+import com.example.ui.components.LumeHeroCard
 import com.example.ui.components.LumePrimaryButton
 import com.example.ui.components.LumeWordmarkHeader
 import com.example.ui.components.NovaBadge
 import com.example.ui.components.NutriScoreScale
 import com.example.ui.theme.KidsModeAccent
+import com.example.ui.theme.LocalLumeThemeExtras
+import com.example.ui.theme.LumeCameraGrayBg
+import com.example.ui.theme.LumeCameraGrayBorder
+import com.example.ui.theme.LumeCameraGrayOverlay
 import com.example.ui.theme.LumeFlameAmber
-import com.example.ui.theme.LumePlum
 import com.example.ui.theme.LumePlumTextDark
 import com.example.ui.theme.LumeWhite
 import com.example.ui.theme.PregnancyModeAccent
@@ -97,8 +109,20 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.launch
 
 private enum class ScanMode { BARCODE, OCR }
+
+private data class IllustrativePack(
+    val id: String,
+    val drawableRes: Int,
+    val titlePt: String,
+    val titleEn: String,
+    val subtitlePt: String,
+    val subtitleEn: String,
+    val sampleIngredientsPt: String,
+    val sampleIngredientsEn: String
+)
 
 @Composable
 fun ScannerScreen(
@@ -111,6 +135,10 @@ fun ScannerScreen(
 ) {
     val s = lumeStrings()
     val context = LocalContext.current
+    val extras = LocalLumeThemeExtras.current
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+
     var scanMode by remember { mutableStateOf(ScanMode.BARCODE) }
     var manualBarcode by remember { mutableStateOf("") }
     var ocrCapturedText by remember { mutableStateOf("") }
@@ -144,7 +172,43 @@ fun ScannerScreen(
         }
     }
 
+    val illustrativePacks = remember {
+        listOf(
+            IllustrativePack(
+                id = "milk",
+                drawableRes = R.drawable.sample_milk,
+                titlePt = "Bebida de Amêndoa",
+                titleEn = "Almond Drink",
+                subtitlePt = "Exemplo fictício · Lecitina (E322), goma xantana (E415)",
+                subtitleEn = "Fictional example · Lecithin (E322), xanthan gum (E415)",
+                sampleIngredientsPt = "Água, amêndoa (2,5%), sal marinho, estabilizante: goma xantana (E415), emulsionante: lecitina de girassol (E322). [Exemplo ilustrativo fictício]",
+                sampleIngredientsEn = "Water, almond (2.5%), sea salt, stabilizer: xanthan gum (E415), emulsifier: sunflower lecithin (E322). [Fictional illustrative example]"
+            ),
+            IllustrativePack(
+                id = "oats",
+                drawableRes = R.drawable.sample_oats,
+                titlePt = "Flocos de Aveia",
+                titleEn = "Oat Flakes",
+                subtitlePt = "Exemplo fictício · 100% integral, sem aditivos",
+                subtitleEn = "Fictional example · 100% wholegrain, no additives",
+                sampleIngredientsPt = "Flocos de aveia integrais (100%). Pode conter vestígios de glúten. [Exemplo ilustrativo fictício]",
+                sampleIngredientsEn = "Wholegrain oat flakes (100%). May contain traces of gluten. [Fictional illustrative example]"
+            ),
+            IllustrativePack(
+                id = "yogurt",
+                drawableRes = R.drawable.sample_yogurt,
+                titlePt = "Iogurte de Mirtilo",
+                titleEn = "Blueberry Yogurt",
+                subtitlePt = "Exemplo fictício · Pectina (E440), ácido cítrico (E330)",
+                subtitleEn = "Fictional example · Pectin (E440), citric acid (E330)",
+                sampleIngredientsPt = "Leite pasteurizado, mirtilo (10%), açúcar, espessante: pectina (E440), regulador de acidez: ácido cítrico (E330), fermentos lácteos. [Exemplo ilustrativo fictício]",
+                sampleIngredientsEn = "Pasteurized milk, blueberry (10%), sugar, thickener: pectin (E440), acidity regulator: citric acid (E330), live yogurt cultures. [Fictional illustrative example]"
+            )
+        )
+    }
+
     LazyColumn(
+        state = listState,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
             start = 16.dp,
@@ -184,7 +248,20 @@ fun ScannerScreen(
                     }
                 }
             }
-            LumeFlameDivider(modifier = Modifier.padding(top = 10.dp))
+        }
+
+        // Lume v0.4 Hero Banner with tomato can + scanner reticle
+        item {
+            LumeHeroCard(
+                onScanBarcodeClick = {
+                    scanMode = ScanMode.BARCODE
+                    scope.launch { listState.animateScrollToItem(2) }
+                },
+                onScanOcrClick = {
+                    scanMode = ScanMode.OCR
+                    scope.launch { listState.animateScrollToItem(2) }
+                }
+            )
         }
 
         // Mode switcher (Barcode vs On-Device OCR)
@@ -220,7 +297,7 @@ fun ScannerScreen(
             }
         }
 
-        // Live CameraX viewfinder or permission card
+        // Live CameraX viewfinder or neutral gray permission card
         item {
             if (hasCameraPermission) {
                 LiveCameraCard(
@@ -232,7 +309,8 @@ fun ScannerScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(24.dp),
-                    colors = CardDefaults.cardColors(containerColor = LumePlum)
+                    colors = CardDefaults.cardColors(containerColor = LumeCameraGrayBg),
+                    border = BorderStroke(1.dp, LumeCameraGrayBorder)
                 ) {
                     Column(
                         modifier = Modifier.padding(22.dp),
@@ -253,14 +331,116 @@ fun ScannerScreen(
                         Text(
                             text = s.cameraPermissionBody,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = LumeWhite.copy(alpha = 0.8f)
+                            color = LumeWhite.copy(alpha = 0.82f)
                         )
-                        LumePrimaryButton(
-                            text = s.grantPermission,
+                        Button(
                             onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) },
-                            testTag = "grant_camera_button",
-                            modifier = Modifier.fillMaxWidth()
-                        )
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(54.dp)
+                                .testTag("grant_camera_button"),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = LumeFlameAmber,
+                                contentColor = LumePlumTextDark
+                            )
+                        ) {
+                            Text(
+                                text = s.grantPermission,
+                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Illustrative fictional packs from Lume v0.4
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = if (s.language == AppLanguage.EN) "Illustrative examples" else "Exemplos ilustrativos",
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
+                    )
+                    Text(
+                        text = if (s.language == AppLanguage.EN) {
+                            "Fictional packs for testing label analysis offline."
+                        } else {
+                            "Embalagens fictícias apenas para testar a leitura de rótulos."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 4.dp)
+                    )
+
+                    illustrativePacks.forEachIndexed { idx, pack ->
+                        if (idx > 0) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(1.dp)
+                                    .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
+                            )
+                        }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(14.dp))
+                                .clickable {
+                                    onAnalyzeOcr(
+                                        if (s.language == AppLanguage.EN) pack.sampleIngredientsEn else pack.sampleIngredientsPt
+                                    )
+                                }
+                                .padding(vertical = 10.dp, horizontal = 4.dp)
+                                .testTag("illustrative_pack_${pack.id}"),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(60.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(extras.softSurface),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Image(
+                                    painter = painterResource(id = pack.drawableRes),
+                                    contentDescription = if (s.language == AppLanguage.EN) pack.titleEn else pack.titlePt,
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier.size(52.dp)
+                                )
+                            }
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    text = if (s.language == AppLanguage.EN) pack.titleEn else pack.titlePt,
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    text = if (s.language == AppLanguage.EN) pack.subtitleEn else pack.subtitlePt,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            Icon(
+                                imageVector = Icons.Rounded.ChevronRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
                     }
                 }
             }
@@ -446,7 +626,8 @@ private fun LiveCameraCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = LumePlum)
+        colors = CardDefaults.cardColors(containerColor = LumeCameraGrayBg),
+        border = BorderStroke(1.dp, LumeCameraGrayBorder)
     ) {
         Box(
             modifier = Modifier
@@ -510,7 +691,7 @@ private fun LiveCameraCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.BottomCenter)
-                    .background(LumePlum.copy(alpha = 0.78f))
+                    .background(LumeCameraGrayOverlay.copy(alpha = 0.82f))
                     .padding(horizontal = 14.dp, vertical = 10.dp)
             ) {
                 Row(

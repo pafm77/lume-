@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -58,6 +59,7 @@ import com.example.ui.ProductLoadState
 import com.example.ui.components.AdditiveStatusPill
 import com.example.ui.components.CombinedScoreCard
 import com.example.ui.components.EducationalDisclaimerBanner
+import com.example.ui.components.LumeCodePill
 import com.example.ui.components.LumePrimaryButton
 import com.example.ui.components.NutriScoreBreakdownCard
 import com.example.ui.components.PersonalizedAlertCard
@@ -270,7 +272,7 @@ fun ProductResultScreen(
                             }
                         }
                     } else {
-                        items(product.matchedAdditives, key = { it.code }) { additive ->
+                        itemsIndexed(product.matchedAdditives, key = { _, it -> it.code }) { idx, additive ->
                             Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -278,28 +280,28 @@ fun ProductResultScreen(
                                     .testTag("additive_item_${additive.code}"),
                                 shape = RoundedCornerShape(18.dp),
                                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
                             ) {
                                 Row(
                                     modifier = Modifier.padding(14.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                                 ) {
+                                    LumeCodePill(code = additive.code, index = idx)
                                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                         Row(
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                                         ) {
                                             Text(
-                                                text = additive.code,
-                                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                                                text = additive.displayName(s.language),
+                                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.weight(1f, fill = false)
                                             )
                                             AdditiveStatusPill(status = additive.parsedStatus())
                                         }
-                                        Text(
-                                            text = additive.displayName(s.language),
-                                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium)
-                                        )
                                         Text(
                                             text = additive.displaySummary(s.language, kidsMode),
                                             style = MaterialTheme.typography.bodySmall,

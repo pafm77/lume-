@@ -195,7 +195,7 @@ private fun LumeMainShell(viewModel: LumeViewModel) {
                     Row(modifier = Modifier.fillMaxSize()) {
                         if (showTopLevelNav && useRail) {
                             NavigationRail(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                                containerColor = MaterialTheme.colorScheme.background
                             ) {
                                 navItems.forEach { item ->
                                     val selected = currentRoute == item.route

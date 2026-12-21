@@ -2,36 +2,79 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// LUME Brand Palette extracted directly from the official LUME logo:
-// - Deep Plum / Aubergine (L stroke & wordmark)
-// - Flame Amber / Orange / Coral (flame-leaf mark)
-// - Warm Cream background (#F9F4EE)
-val LumePlum = Color(0xFF47122C)          // Primary deep plum
-val LumePlumRich = Color(0xFF61173A)      // Rich berry plum fold
-val LumePlumDark = Color(0xFF1B0B14)      // Dark-mode background
-val LumePlumElevated = Color(0xFF26111D)  // Dark-mode elevated surface
-val LumePlumCard = Color(0xFF301624)      // Dark-mode card surface
-val LumePlumMuted = Color(0xFF3E1E2F)     // Dark-mode container / chip surface
-val LumePlumTextDark = Color(0xFF260A18)  // High-contrast ink for amber/orange fills
+// Lume v0.4 Official Brand Palette (from style.css)
+// Light Mode Tokens
+val LumeCream = Color(0xFFFAF4F0)           // --bg
+val LumeWhite = Color(0xFFFFFFFF)           // --surface
+val LumeCreamAlt = Color(0xFFFAF3F1)        // --soft
+val LumeBorderLight = Color(0xFFEDDFDF)     // --line
+val LumeActiveLight = Color(0xFFF5E1E4)     // --active
+val LumeNavActiveLight = Color(0xFFF9E9EC)  // mobile nav .on
+val LumeFocusLight = Color(0xFF9A3459)      // --focus
+val LumeBrandLight = Color(0xFF64173C)      // --brand
+val LumePlum = Color(0xFF42102B)            // .black primary button
+val LumePlumRich = Color(0xFF64173C)        // hover / rich berry fold
+val LumeTextPrimaryLight = Color(0xFF3D1127)// --ink
+val LumeTextSecondaryLight = Color(0xFF705661)// --sub
 
-val LumeFlameAmber = Color(0xFFFFA914)    // Golden amber highlight (pair with LumePlumTextDark)
-val LumeFlameOrange = Color(0xFFFE7526)   // Vibrant orange flame accent
-val LumeFlameCoral = Color(0xFFFE5454)    // Coral-red lower flame accent
-val LumeAmberSoftBg = Color(0xFFFFF1D6)   // Subtle warm amber tint for light mode
+// Dark Mode Tokens (html.dark)
+val LumePlumDark = Color(0xFF161719)        // --bg
+val LumePlumElevated = Color(0xFF212225)    // --surface
+val LumePlumCard = Color(0xFF212225)        // --surface card
+val LumePlumMuted = Color(0xFF2E3034)       // --soft
+val LumeActiveDark = Color(0xFF38332B)      // --active
+val LumeNavBgDark = Color(0xFF292A2E)       // mobile dark nav bg
+val LumeNavActiveDark = Color(0xFF453B2B)   // mobile dark nav .on
+val LumeBorderDark = Color(0xFF404146)      // --line
+val LumeGoldDark = Color(0xFFFFBF59)        // --brand dark
+val LumePlumTextDark = Color(0xFF241B15)    // .dark .black ink
+val LumeTextPrimaryDark = Color(0xFFF7F6F4) // --ink dark
+val LumeTextSecondaryDark = Color(0xFFC2C3C6)// --sub dark
 
-val LumeWhite = Color(0xFFFFFFFF)
-val LumeCream = Color(0xFFF9F4EE)         // Exact logo background warm cream
-val LumeCreamAlt = Color(0xFFF1EAE1)      // Subtle light surface alt
-val LumeBorderLight = Color(0xFFE3D9CD)   // Warm cream border
-val LumeBorderDark = Color(0xFF4D273B)    // Subtle plum border in dark mode
+// Shared Flame / Gold Accents
+val LumeFlameAmber = Color(0xFFFFAE1E)      // --gold
+val LumeFlameOrange = Color(0xFFFF7627)     // .notice left accent
+val LumeFlameCoral = Color(0xFFFE5454)      // lower flame mark accent
+val LumeAmberSoftBg = Color(0xFFFFF0CF)     // alternating pill soft amber
 
-val LumeTextPrimaryLight = Color(0xFF2C0B1B)
-val LumeTextSecondaryLight = Color(0xFF6B5360)
-val LumeTextPrimaryDark = Color(0xFFFAF5F0)
-val LumeTextSecondaryDark = Color(0xFFCBB6C0)
+// Hero Banner Tokens
+val LumeHeroLightStart = Color(0xFF3D1127)
+val LumeHeroLightMid = Color(0xFF64173C)
+val LumeHeroLightEnd = Color(0xFF9A2C4C)
+val LumeHeroLightTitle = Color(0xFFFFFAF6)
+val LumeHeroLightSpan = Color(0xFFFFCB83)
+val LumeHeroLightSub = Color(0xFFFFEBE3)
+val LumeHeroLightSecondaryBg = Color(0xFFFFF8F1)
+
+val LumeHeroDarkStart = Color(0xFF28292D)
+val LumeHeroDarkMid = Color(0xFF343538)
+val LumeHeroDarkEnd = Color(0xFF414144)
+val LumeHeroDarkTitle = Color(0xFFFAFAFA)
+val LumeHeroDarkSpan = Color(0xFFFFBF59)
+val LumeHeroDarkSub = Color(0xFFDEDEE0)
+val LumeHeroDarkSecondaryBg = Color(0xFF414246)
+val LumeHeroDarkSecondaryBorder = Color(0xFF77787B)
+
+// Camera Card Neutral Gray (kept warm charcoal gray per user preference)
+val LumeCameraGrayBg = Color(0xFF272427)
+val LumeCameraGrayOverlay = Color(0xFF181718)
+val LumeCameraGrayBorder = Color(0xFF403A40)
+
+// E-Code Alternating Pill Colors (v0.4 #list .tile .code)
+val LumeCodeBgLight0 = Color(0xFFFFF0CF)
+val LumeCodeFgLight0 = Color(0xFF743610)
+val LumeCodeBgLight1 = Color(0xFFFFE5D7)
+val LumeCodeFgLight1 = Color(0xFF863014)
+val LumeCodeBgLight2 = Color(0xFFF5E1E4)
+val LumeCodeFgLight2 = Color(0xFF64173C)
+
+val LumeCodeBgDark = Color(0xFF343538)
+val LumeCodeFgDark0 = Color(0xFFFFCA74)
+val LumeCodeFgDark1 = Color(0xFFFFB98A)
+val LumeCodeFgDark2 = Color(0xFFFF9990)
 
 // Keep WCAG high-contrast dark ink token for yellow official badges
-val LumeInkDark = Color(0xFF1B0B14)
+val LumeInkDark = Color(0xFF181718)
 
 // Traffic Light Semantic Colors (always paired with icon + text label)
 val StatusBeneficial = Color(0xFF1B7A43)

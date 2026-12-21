@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-PT">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><meta name="theme-color" content="#42102b" /><title>
+    Lume · Lê o rótulo. Vê a verdade.</title
+  ><link rel="icon" href="192.png" /><link
+    rel="manifest"
+    href="app.webmanifest"
+  /><link rel="stylesheet" href="style.css" />
+  <link rel="apple-touch-icon" href="192.png" />
+  <body>
+    <svg
+      aria-hidden="true"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+    >
+      <defs>
+        <filter id="lume-contrast" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            in="SourceGraphic"
+            type="matrix"
+            values="0 0 0 0 .99 0 0 0 0 .96 0 0 0 0 .94 -4 0 0 0 3"
+            result="ivory"
+          />
+          <feComposite in="ivory" in2="SourceGraphic" operator="atop" />
+        </filter>
+      </defs>
+    </svg>
+    <header></header>
+    <main tabindex="-1"></main>
+    <footer></footer>
+    <dialog></dialog>
+    <div id="toast" role="status"></div>
+    <script src="vendor/lucide.min.js"></script>
+    <script src="score.js"></script>
+    <script src="info.js"></script>
+    <script src="off.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
