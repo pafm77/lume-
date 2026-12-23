@@ -17,9 +17,9 @@
 - [x] PWA (manifest válido, ícones 192/512, Service Worker com atualização controlada, modo offline parcial)
 
 ## 2. Qualidade, Segurança e Custos
-- [ ] Suite automatizada Vitest 100% verde + TypeScript strict + Build de produção *(a confirmar pós-build)*
-- [ ] `npm audit` sem vulnerabilidades P0/P1 *(a confirmar)*
-- [ ] Validação visual e funcional no browser (Claro/Escuro, PT/EN, mobile/desktop) *(a confirmar)*
+- [x] Suite automatizada Vitest 100% verde (16/16) + TypeScript strict (0 erros) + Build de produção (5.24s)
+- [x] `npm audit` sem vulnerabilidades P0/P1 (0 vulnerabilidades confirmadas)
+- [x] Validação visual e funcional no browser (Claro/Escuro, PT/EN, mobile 390×844 e desktop)
 - [x] Custo acumulado = **0,00 €** (zero serviços pagos ou faturação automática)
 - [ ] Decisão de Pedro Machado sobre visibilidade do repositório (`PUBLIC` vs `PRIVATE`)
 - [ ] Decisão de Pedro Machado sobre ambiente privado de testes externo gratuito (ex.: Cloudflare Pages + Access Free)

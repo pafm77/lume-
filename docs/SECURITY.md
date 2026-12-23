@@ -19,7 +19,7 @@
 | `LUME-SEC-003` | **P2 (Moderada)** | Android `AdditiveDetailScreen.kt` | `Intent(Intent.ACTION_VIEW, Uri.parse(study.url))` abria URLs sem validar esquema `https://`. | **Corrigido na branch** | Adicionada validação estrita `url.startsWith("https://")` antes de lançar o `Intent`. |
 | `LUME-SEC-004` | **P2 (Moderada)** | Android `OpenFoodFactsApi.kt` | Header `User-Agent` continha contacto fictício (`contact@lume-labels.org`), em desacordo com as boas práticas da API Open Food Facts. | **Corrigido na branch** | Atualizado para `LumeAndroid/1.0 (https://github.com/pafm77/lume-; machadopafm@gmail.com)` e equivalente na PWA (`X-User-Agent` / `User-Agent`). |
 | `LUME-SEC-005` | **P2 (Moderada)** | PWA / Android Armazenamento Local | Dados locais em IndexedDB (PWA) e Room/DataStore (Android) não são cifrados ao nível aplicacional; terceiros com acesso físico ao dispositivo desbloqueado podem consultá-los. | **Documentado e transparente** | Explicado explicitamente na Política de Privacidade e no Perfil, com botões de eliminação individual e limpeza integral imediata. |
-| `LUME-SEC-006` | **P3 (Baixa)** | Dependências npm (`web/`) | Auditoria automática via `npm audit`. | **Pendente execução pós-instalação** | Será executada após `npm install` e registada em `docs/TEST_REPORT.md`. |
+| `LUME-SEC-006` | **P3 (Baixa)** | Dependências npm (`web/`) | Auditoria automática via `npm audit`. | **Verificado — 0 vulnerabilidades** | `vitest` e `jsdom` atualizados para versões corrigidas; `npm audit` confirmou 0 vulnerabilidades em produção e dev (`docs/TEST_REPORT.md`). |
 
 ## 3. Proteção Contra Abuso de APIs Externas
 - Debounce de **350 ms** na pesquisa de produtos.
