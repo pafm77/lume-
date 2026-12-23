@@ -1,6 +1,6 @@
 # Metodologia Científica — LUME Science
 
-> Unidade Transversal **LUME Science** · Versão do Catálogo: `2.0.0` · Última revisão: `2026-12-23`
+> Unidade Transversal **LUME Science** · Versão do Catálogo: `2.1.0` (95 fichas curadas: 80 aditivos + 15 ingredientes comuns) · Última revisão: `2026-12-23`
 
 ## 1. Princípios Fundamentais
 A LUME tem como objetivo ajudar qualquer pessoa a compreender rótulos alimentares com linguagem simples, rigor científico e ausência de alarmismo.
@@ -16,9 +16,9 @@ A LUME tem como objetivo ajudar qualquer pessoa a compreender rótulos alimentar
 6. **Transparência sobre IA e natureza educativa:** Nenhuma ficha científica é gerada livremente por IA generativa. Os agentes de IA **não** são profissionais de saúde certificados e a LUME **não** presta aconselhamento médico ou nutricional personalizado.
 
 ## 2. Esquema do Catálogo Científico Versionado
-Cada entrada em `web/src/data/ingredientsCatalog.ts` contém obrigatoriamente:
-- `id`: identificador único imutável (ex.: `ing-e330`, `ing-sugar`).
-- `code`: código E oficial ou código canónico (ex.: `E330`, `ING-SUGAR`).
+Cada entrada em `web/src/data/ingredientsCatalog.ts` e respetivos módulos `web/src/data/catalog/*.ts` contém obrigatoriamente:
+- `id`: identificador único imutável (ex.: `add-e330`, `ing-sugar`).
+- `code`: código E oficial ou código canónico (ex.: `E330`, `ING-AÇÚCAR`).
 - `name` (`pt`, `en`) e `synonyms` (para pesquisa e correspondência no rótulo).
 - `origin` (`pt`, `en`): origem habitual da substância.
 - `technologicalFunction` (`pt`, `en`): função tecnológica/culinária.

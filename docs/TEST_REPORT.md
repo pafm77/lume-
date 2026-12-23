@@ -4,18 +4,19 @@
 > Atualizado em: 2026-12-23 · Branch: `development/antigravity`
 
 ## 1. Testes Automatizados — PWA (`web/`) — **APROVADO (Confirmado)**
-Executados em `2026-12-23` após os últimos ajustes (`commit 084bbc6`):
+Executados em `2026-12-23` após expansão do catálogo científico `v2.1.0` e configuração Cloudflare Pages (`commits 59141e8` e `37ca835`):
 - **`npm run typecheck` (`tsc --noEmit`):** PASSOU — 0 erros de tipos (modo `strict: true`).
-- **`npm run test` (`vitest run` v5.1.2):** PASSOU — **3 ficheiros de teste, 16/16 testes aprovados** (3.12s):
-  - `src/tests/scienceAndScoring.test.ts` (9 testes): integridade das 28 fichas do catálogo científico v2.0.0 (IDs únicos, URLs `https://`, datas de revisão), validação GTIN (EAN-8/EAN-13/checksum inválido), Nutri-Score 2023 (água=A, bebidas com edulcorantes +4 pts, alimentos sólidos com N≥11 excluem proteína, nutrientes ausentes=`UNKNOWN`), estimativa NOVA 1/3/4 com marcadores, tokenização de ingredientes com parênteses, alertas personalizados (alergénios, lista custom, crianças, gravidez), avaliação de baixa confiança OCR.
+- **`npm run test` (`vitest run` v5.1.2):** PASSOU — **3 ficheiros de teste, 18/18 testes aprovados** (3.77s):
+  - `src/tests/scienceAndScoring.test.ts` (11 testes): integridade das **95 fichas** do catálogo científico `v2.1.0` (IDs/códigos únicos, PT/EN obrigatórios, URLs `https://`, datas ISO), cobertura integral dos **6 corantes de Southampton** (`E102`, `E104`, `E110`, `E122`, `E124`, `E129`) e das **4 classificações científicas** (incluindo `INSUFFICIENT_EVIDENCE` em `E141`), reconhecimento de rótulos típicos portugueses (`E450`, `E472e`, `E282`, `E500`, `E392`, `ING-AZEITE`, `ING-DEXTROSE`, `ING-MALTODEXTRINA`), validação GTIN (EAN-8/EAN-13/checksum), Nutri-Score 2023, NOVA 1/3/4, alertas personalizados e confiança OCR.
   - `src/tests/openFoodFactsAndStorage.test.ts` (3 testes): pesquisa de produtos em Portugal (`tag_0=portugal`) e Europa, paginação, cache local em IndexedDB (`fromCache: true`), tratamento HTTP 404/429, indicador de dados incompletos, persistência IndexedDB de histórico com eliminação individual e favoritos locais.
   - `src/tests/uiFlows.test.tsx` (4 testes): aba Pesquisar abre em **Produtos** por defeito sem focar automaticamente o teclado; botão **"Ativar câmara"** invoca `getUserMedia` no clique e trata permissão negada; troca de tema Escuro (`html.dark`) e idioma Inglês (`html[lang="en"]`); abertura de produto ilustrativo offline com ingredientes clicáveis até à ficha científica EFSA.
-- **`npm run build` (`tsc --noEmit && vite build`):** PASSOU em 5.24s — chunks otimizados com lazy loading de OCR e `@zxing`:
-  - `dist/index.html`: 2.88 kB (gzip 1.21 kB)
+- **`npm run build` (`tsc --noEmit && vite build`):** PASSOU em 6.40s — **0 avisos de tamanho de chunk**, com lazy loading de OCR/`@zxing` e chunk independente para o catálogo científico:
+  - `dist/index.html`: 2.96 kB (gzip 1.22 kB)
   - `dist/assets/index-*.css`: 15.33 kB (gzip 4.12 kB)
-  - `dist/assets/index-*.js`: 440.64 kB (gzip 127.58 kB)
-  - Chunks lazy separados para `@zxing` e `tesseract.js`
-- **`npm audit`:** PASSOU — **0 vulnerabilidades** (produção e dev, após atualização de `vitest` e `jsdom`).
+  - `dist/assets/index-*.js`: 332.46 kB (gzip 102.06 kB)
+  - `dist/assets/science-catalog-*.js`: 330.28 kB (gzip 83.61 kB)
+  - `dist/_headers` (1 162 B) e `dist/_redirects` (19 B) confirmados na saída de build
+- **`npm audit`:** PASSOU — **0 vulnerabilidades** (produção e dev).
 
 ## 2. Verificação em Browser Real (Headless WebView) — **APROVADO (Confirmado)**
 Executada sobre a build de produção (`http://localhost:4173`) em 2026-12-23:
