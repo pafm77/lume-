@@ -227,8 +227,10 @@ fun AdditiveDetailScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
-                            runCatching {
-                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(study.url)))
+                            if (study.url.startsWith("https://")) {
+                                runCatching {
+                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(study.url)))
+                                }
                             }
                         }
                         .testTag("study_link_${study.year}"),

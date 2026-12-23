@@ -232,6 +232,12 @@ class LumeViewModel(
     fun setFontScale(scale: Float) = viewModelScope.launch { preferencesRepository.setFontScale(scale) }
     fun completeOnboarding() = viewModelScope.launch { preferencesRepository.setOnboardingCompleted(true) }
 
+    fun deleteHistoryItem(barcode: String) {
+        viewModelScope.launch {
+            productRepository.deleteHistoryItem(barcode)
+        }
+    }
+
     fun clearAllLocalData() {
         viewModelScope.launch {
             productRepository.clearHistory()

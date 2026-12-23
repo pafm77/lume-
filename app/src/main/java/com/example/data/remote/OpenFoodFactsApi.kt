@@ -89,7 +89,11 @@ interface OpenFoodFactsApi {
         @Query("search_simple") searchSimple: Int = 1,
         @Query("action") action: String = "process",
         @Query("json") json: Int = 1,
+        @Query("page") page: Int = 1,
         @Query("page_size") pageSize: Int = 15,
+        @Query("tagtype_0") tagType0: String? = "countries",
+        @Query("tag_contains_0") tagContains0: String? = "contains",
+        @Query("tag_0") tag0: String? = "portugal",
         @Query("fields") fields: String = PRODUCT_FIELDS
     ): OffSearchResponse
 
@@ -131,7 +135,7 @@ interface OpenFoodFactsApi {
                 .readTimeout(20, TimeUnit.SECONDS)
                 .addInterceptor { chain ->
                     val request = chain.request().newBuilder()
-                        .header("User-Agent", "LumeAndroid/1.0 (https://openfoodfacts.org; contact@lume-labels.org)")
+                        .header("User-Agent", "LumeAndroid/1.0 (https://github.com/pafm77/lume-; machadopafm@gmail.com)")
                         .build()
                     chain.proceed(request)
                 }

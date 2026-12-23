@@ -64,6 +64,9 @@ interface ProductHistoryDao {
     @Query("UPDATE product_history SET isFavorite = :favorite WHERE barcode = :barcode")
     suspend fun setFavorite(barcode: String, favorite: Boolean)
 
+    @Query("DELETE FROM product_history WHERE barcode = :barcode")
+    suspend fun deleteByBarcode(barcode: String)
+
     @Query("DELETE FROM product_history")
     suspend fun clearAll()
 }

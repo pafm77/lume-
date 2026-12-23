@@ -181,6 +181,10 @@ class ProductRepository(
         dao.setFavorite(barcode, !currentFavorite)
     }
 
+    suspend fun deleteHistoryItem(barcode: String) = withContext(Dispatchers.IO) {
+        dao.deleteByBarcode(barcode)
+    }
+
     suspend fun clearHistory() = withContext(Dispatchers.IO) {
         dao.clearAll()
     }
@@ -214,12 +218,18 @@ class ProductRepository(
 
     private suspend fun uploadOptionalImage(barcode: String, field: String, uri: Uri?) {
         if (uri == null) return
-        val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: return
-        val mime = context.contentResolver.getType(uri) ?: "image/jpeg"
+        val rawBytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: return
+        // Re-encode to clean JPEG so original EXIF/GPS metadata is stripped before external upload
+        val bitmap = android.graphics.BitmapFactory.decodeByteArray(rawBytes, 0, rawBytes.size) ?: return
+        val cleanBytes = java.io.ByteArrayOutputStream().use { out ->
+            bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 88, out)
+            bitmap.recycle()
+            out.toByteArray()
+        }
         val filePart = MultipartBody.Part.createFormData(
             "imgupload_$field",
             "$field.jpg",
-            bytes.toRequestBody(mime.toMediaTypeOrNull())
+            cleanBytes.toRequestBody("image/jpeg".toMediaTypeOrNull())
         )
         val codeBody = barcode.toRequestBody("text/plain".toMediaTypeOrNull())
         val fieldBody = field.toRequestBody("text/plain".toMediaTypeOrNull())

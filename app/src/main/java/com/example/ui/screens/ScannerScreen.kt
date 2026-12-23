@@ -157,17 +157,17 @@ fun ScannerScreen(
     val sampleBarcodes = remember(s.language) {
         if (s.language == AppLanguage.EN) {
             listOf(
-                "3017620422003" to "Nutella",
-                "5449000000996" to "Coca-Cola",
-                "5601012011125" to "Luso Water",
-                "3033490004743" to "Danone Natural"
+                "5411188112709" to "Alpro Almond (PT)",
+                "5449000054227" to "Coca-Cola (PT)",
+                "3046920029759" to "Lindt Dark Chocolate",
+                "3033490004743" to "Danone Skyr"
             )
         } else {
             listOf(
-                "3017620422003" to "Nutella",
-                "5449000000996" to "Coca-Cola",
-                "5601012011125" to "Água Luso",
-                "3033490004743" to "Danone Natural"
+                "5411188112709" to "Alpro Amêndoa (PT)",
+                "5449000054227" to "Coca-Cola (PT)",
+                "3046920029759" to "Lindt Chocolate Negro",
+                "3033490004743" to "Danone Skyr"
             )
         }
     }
@@ -609,11 +609,24 @@ private fun LiveCameraCard(
     val s = lumeStrings()
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    val currentMode by androidx.compose.runtime.rememberUpdatedState(mode)
+    val currentOnBarcode by androidx.compose.runtime.rememberUpdatedState(onBarcodeDetected)
     val executor = remember { Executors.newSingleThreadExecutor() }
-    val barcodeScanner = remember { BarcodeScanning.getClient() }
+    val barcodeScanner = remember {
+        val options = com.google.mlkit.vision.barcode.BarcodeScannerOptions.Builder()
+            .setBarcodeFormats(
+                com.google.mlkit.vision.barcode.common.Barcode.FORMAT_EAN_13,
+                com.google.mlkit.vision.barcode.common.Barcode.FORMAT_EAN_8,
+                com.google.mlkit.vision.barcode.common.Barcode.FORMAT_UPC_A,
+                com.google.mlkit.vision.barcode.common.Barcode.FORMAT_UPC_E
+            )
+            .build()
+        BarcodeScanning.getClient(options)
+    }
     val textRecognizer = remember { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
     val imageCapture = remember { ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY).build() }
-    val scanLock = remember { AtomicBoolean(false) }
+    val lastDetectedAtMs = remember { java.util.concurrent.atomic.AtomicLong(0L) }
+    var cameraError by remember { mutableStateOf<String?>(null) }
 
     DisposableEffect(Unit) {
         onDispose {
@@ -657,13 +670,16 @@ private fun LiveCameraCard(
                                 .also { imgAnalysis ->
                                     imgAnalysis.setAnalyzer(executor) { imageProxy: ImageProxy ->
                                         val mediaImage = imageProxy.image
-                                        if (mode == ScanMode.BARCODE && mediaImage != null && !scanLock.get()) {
+                                        val now = System.currentTimeMillis()
+                                        if (currentMode == ScanMode.BARCODE && mediaImage != null && (now - lastDetectedAtMs.get() >= 3000L)) {
                                             val img = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)
                                             barcodeScanner.process(img)
                                                 .addOnSuccessListener { barcodes ->
                                                     val value = barcodes.firstOrNull { !it.rawValue.isNullOrBlank() }?.rawValue
-                                                    if (value != null && scanLock.compareAndSet(false, true)) {
-                                                        onBarcodeDetected(value)
+                                                    val detectTime = System.currentTimeMillis()
+                                                    val prev = lastDetectedAtMs.get()
+                                                    if (value != null && detectTime - prev >= 3000L && lastDetectedAtMs.compareAndSet(prev, detectTime)) {
+                                                        currentOnBarcode(value)
                                                     }
                                                 }
                                                 .addOnCompleteListener { imageProxy.close() }
@@ -680,7 +696,11 @@ private fun LiveCameraCard(
                                 imageCapture,
                                 analysis
                             )
-                        }.onFailure { Log.e("LumeCamera", "Failed to bind camera", it) }
+                            cameraError = null
+                        }.onFailure { err ->
+                            Log.e("LumeCamera", "Failed to bind camera", err)
+                            cameraError = err.localizedMessage ?: "Camera unavailable"
+                        }
                     }, ContextCompat.getMainExecutor(ctx))
                     previewView
                 }
@@ -700,7 +720,10 @@ private fun LiveCameraCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = if (mode == ScanMode.BARCODE) s.barcodeHint else s.ocrHint,
+                        text = cameraError?.let {
+                            if (s.language == AppLanguage.EN) "Camera unavailable ($it). Use manual barcode input below."
+                            else "Câmara indisponível ($it). Usa a introdução manual abaixo."
+                        } ?: if (mode == ScanMode.BARCODE) s.barcodeHint else s.ocrHint,
                         style = MaterialTheme.typography.bodySmall,
                         color = LumeWhite,
                         modifier = Modifier.weight(1f)

@@ -6,7 +6,7 @@ object LegalTexts {
     fun privacyPolicy(lang: AppLanguage): String = if (lang == AppLanguage.EN) {
         """
 Lume · Privacy policy
-Test version dated 19 December 2026. Lume requires no account and uses no ads or trackers. Hosting or network services may receive technical data such as IP address when serving the app.
+Test version updated 23 December 2026. Controller (individual): Pedro Machado (machadopafm@gmail.com). Lume requires no account and uses no ads or trackers. Hosting or network services may receive technical data such as IP address when serving the app.
 
 On this device
 With your explicit consent, the optional profile uses allergies, intolerances, diet and selected mode to tailor alerts. These details may reveal health information. Lume keeps your profile, history and favourites locally on this device (Android DataStore and Room) and does not send them to Open Food Facts. Others with access to this device may see them.
@@ -17,17 +17,17 @@ Camera and external requests
 Text recognition (OCR) runs on your device (Google ML Kit) and may make mistakes. Always check the text. You can revoke camera access in Android system settings. Looking up products or alternatives sends the barcode or category and technical details like your IP to Open Food Facts. External sites apply their own policies.
 
 Public contributions
-Only separately authorised photos are sent for publication. Clearing your device does not delete public contributions. To manage them, see Open Food Facts (https://world.openfoodfacts.org/terms-of-use).
+Only separately authorised photos are sent for publication (re-encoded to JPEG without original EXIF metadata). Clearing your device does not delete public contributions. To manage them, see Open Food Facts (https://world.openfoodfacts.org/terms-of-use).
 
 Your rights under GDPR
-Where applicable, you may request access, correction, deletion, restriction or portability and complain to CNPD (https://www.cnpd.pt/).
+Where applicable, you may contact machadopafm@gmail.com to request access, correction, deletion, restriction or portability and complain to CNPD (https://www.cnpd.pt/).
 GDPR (2016/679): https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679
-The operator, contact details and technical log retention periods must be specified before public launch.
+Technical log retention periods depend on the final distribution/hosting provider and must be confirmed before public launch.
         """.trimIndent()
     } else {
         """
 Lume · Política de privacidade
-Versão de teste de 19 de dezembro de 2026. A Lume funciona sem conta, publicidade ou rastreadores. Os serviços de alojamento ou rede podem receber dados técnicos, como o endereço IP, ao servir pedidos da aplicação.
+Versão de teste atualizada em 23 de dezembro de 2026. Responsável (enquanto particular): Pedro Machado (machadopafm@gmail.com). A Lume funciona sem conta, publicidade ou rastreadores. Os serviços de alojamento ou rede podem receber dados técnicos, como o endereço IP, ao servir pedidos da aplicação.
 
 Neste dispositivo
 Com o teu consentimento explícito, o perfil opcional usa alergias, intolerâncias, dieta e modo escolhido para adaptar os avisos. Estes dados podem revelar informação de saúde. A Lume mantém o perfil, histórico e favoritos localmente neste dispositivo (Android DataStore e Room), sem os enviar ao Open Food Facts. Outras pessoas com acesso ao dispositivo podem vê-los.
@@ -38,12 +38,12 @@ Câmara e pedidos externos
 A leitura automática de texto (OCR) decorre no dispositivo (Google ML Kit) e pode falhar. Confere sempre o texto. Podes retirar a permissão de câmara nas definições do Android. A consulta de produtos ou alternativas comunica o código ou a categoria e dados técnicos como o IP ao Open Food Facts. Abrir uma ligação externa aplica as regras do respetivo site.
 
 Contribuições públicas
-Só com autorização específica são enviadas fotos para publicação. Limpar o dispositivo não elimina contribuições públicas. Para as gerir, consulta Open Food Facts (https://world.openfoodfacts.org/terms-of-use).
+Só com autorização específica são enviadas fotos para publicação (recodificadas em JPEG sem metadados EXIF originais). Limpar o dispositivo não elimina contribuições públicas. Para as gerir, consulta Open Food Facts (https://world.openfoodfacts.org/terms-of-use).
 
 Os teus direitos (RGPD)
-Podes pedir acesso, retificação, apagamento, limitação ou portabilidade, quando aplicável, e reclamar junto da CNPD (https://www.cnpd.pt/).
+Quando aplicável, podes contactar machadopafm@gmail.com para pedir acesso, retificação, apagamento, limitação ou portabilidade e reclamar junto da CNPD (https://www.cnpd.pt/).
 RGPD (2016/679): https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32016R0679
-Antes do lançamento público falta identificar a entidade responsável, o contacto e os prazos dos registos técnicos do alojamento.
+Os prazos dos registos técnicos dependem do fornecedor final de distribuição/alojamento e serão confirmados antes do lançamento público.
         """.trimIndent()
     }
 
