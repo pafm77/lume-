@@ -13,9 +13,10 @@ import {
 import { DEFAULT_PREFERENCES } from '../services/storage';
 
 describe('Scientific Catalog Integrity (LUME Science)', () => {
-  it('has versioned metadata and unique ids/codes with verifiable HTTPS references', () => {
-    expect(CATALOG_METADATA.version).toBe('2.0.0');
-    expect(SCIENTIFIC_CATALOG.length).toBeGreaterThanOrEqual(28);
+  it('has versioned v2.1.0 metadata and unique ids/codes with verifiable HTTPS references', () => {
+    expect(CATALOG_METADATA.version).toBe('2.1.0');
+    expect(CATALOG_METADATA.entryCount).toBe(SCIENTIFIC_CATALOG.length);
+    expect(SCIENTIFIC_CATALOG.length).toBe(95);
 
     const ids = new Set<string>();
     const codes = new Set<string>();
@@ -29,16 +30,50 @@ describe('Scientific Catalog Integrity (LUME Science)', () => {
       expect(entry.name.pt.trim().length).toBeGreaterThan(1);
       expect(entry.name.en.trim().length).toBeGreaterThan(1);
       expect(entry.origin.pt.trim().length).toBeGreaterThan(5);
+      expect(entry.origin.en.trim().length).toBeGreaterThan(5);
       expect(entry.hazardVsExposureVsRisk.pt.trim().length).toBeGreaterThan(10);
+      expect(entry.hazardVsExposureVsRisk.en.trim().length).toBeGreaterThan(10);
       expect(entry.lastReviewed).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(entry.references.length).toBeGreaterThan(0);
 
       for (const ref of entry.references) {
         expect(ref.url.startsWith('https://')).toBe(true);
-        expect(ref.year).toBeGreaterThanOrEqual(1970);
+        expect(ref.year).toBeGreaterThanOrEqual(1960);
         expect(ref.title.trim().length).toBeGreaterThan(5);
       }
     }
+  });
+
+  it('covers all 6 Southampton Six dyes and all 4 scientific classifications', () => {
+    const southamptonCodes = ['E102', 'E104', 'E110', 'E122', 'E124', 'E129'];
+    for (const code of southamptonCodes) {
+      const entry = SCIENTIFIC_CATALOG.find((item) => item.code === code);
+      expect(entry, `Missing Southampton Six dye ${code}`).toBeDefined();
+      expect(entry?.isSouthamptonSix).toBe(true);
+    }
+
+    const classifications = new Set(SCIENTIFIC_CATALOG.map((e) => e.classification));
+    expect(classifications.has('GENERALLY_BENEFICIAL')).toBe(true);
+    expect(classifications.has('GENERALLY_NEUTRAL')).toBe(true);
+    expect(classifications.has('CONTEXTUAL_CONCERN')).toBe(true);
+    expect(classifications.has('INSUFFICIENT_EVIDENCE')).toBe(true);
+  });
+
+  it('matches common Portuguese supermarket label ingredients & additives accurately', () => {
+    const ptLabel =
+      'Farinha de trigo, água, azeite virgem extra (4%), dextrose, emulsionantes (E471, E472e), conservante (E282), levedantes (E450, E500), maltodextrina, antioxidante (E392)';
+    const matched = matchCatalogEntries(ptLabel, ['en:e472e', 'en:e450'], SCIENTIFIC_CATALOG);
+    const matchedCodes = new Set(matched.map((m) => m.code));
+
+    expect(matchedCodes.has('ING-AZEITE')).toBe(true);
+    expect(matchedCodes.has('ING-DEXTROSE')).toBe(true);
+    expect(matchedCodes.has('ING-MALTODEXTRINA')).toBe(true);
+    expect(matchedCodes.has('E471')).toBe(true);
+    expect(matchedCodes.has('E472e')).toBe(true);
+    expect(matchedCodes.has('E282')).toBe(true);
+    expect(matchedCodes.has('E450')).toBe(true);
+    expect(matchedCodes.has('E500')).toBe(true);
+    expect(matchedCodes.has('E392')).toBe(true);
   });
 });
 

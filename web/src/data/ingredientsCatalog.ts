@@ -1,13 +1,9 @@
 import type { CatalogEntry } from '../types/lume';
+import { COLORS_SWEETENERS_INGREDIENTS_CATALOG } from './catalog/colorsSweetenersIngredients';
+import { PHOSPHATES_AND_TEXTURES_CATALOG } from './catalog/phosphatesAndTextures';
+import { PRESERVATIVES_AND_ACIDS_CATALOG } from './catalog/preservativesAndAcids';
 
-export const CATALOG_METADATA = {
-  version: '2.0.0',
-  lastUpdated: '2026-12-23',
-  entryCount: 28,
-  sources: ['EFSA', 'WHO / OMS', 'JECFA', 'EUR-Lex', 'PubMed', 'DGS', 'ASAE']
-} as const;
-
-export const SCIENTIFIC_CATALOG: CatalogEntry[] = [
+const CORE_SCIENTIFIC_CATALOG: CatalogEntry[] = [
   {
     "id": "add-e330",
     "code": "E330",
@@ -2866,6 +2862,20 @@ export const SCIENTIFIC_CATALOG: CatalogEntry[] = [
     ]
   }
 ];
+
+export const SCIENTIFIC_CATALOG: CatalogEntry[] = [
+  ...CORE_SCIENTIFIC_CATALOG,
+  ...PRESERVATIVES_AND_ACIDS_CATALOG,
+  ...PHOSPHATES_AND_TEXTURES_CATALOG,
+  ...COLORS_SWEETENERS_INGREDIENTS_CATALOG
+];
+
+export const CATALOG_METADATA = {
+  version: '2.1.0',
+  lastUpdated: '2026-12-23',
+  entryCount: SCIENTIFIC_CATALOG.length,
+  sources: ['EFSA', 'WHO / OMS', 'JECFA', 'EUR-Lex', 'PubMed', 'DGS', 'ASAE']
+} as const;
 
 export function findCatalogEntryByIdOrCode(idOrCode: string): CatalogEntry | undefined {
   const key = idOrCode.trim().toLowerCase();

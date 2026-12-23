@@ -10,7 +10,13 @@ export default defineConfig({
       output: {
         manualChunks: {
           react: ['react', 'react-dom'],
-          icons: ['lucide-react']
+          icons: ['lucide-react'],
+          'science-catalog': [
+            './src/data/ingredientsCatalog',
+            './src/data/catalog/preservativesAndAcids',
+            './src/data/catalog/phosphatesAndTextures',
+            './src/data/catalog/colorsSweetenersIngredients'
+          ]
         }
       }
     }

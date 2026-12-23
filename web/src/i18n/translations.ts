@@ -371,7 +371,7 @@ Community product records may be incomplete, outdated, or inaccurate. Absence of
 Licenses & Intellectual Property
 Product data is sourced from Open Food Facts under ODbL 1.0 (photos under CC BY-SA). Trademarks and packaging belong to their respective owners. Mandatory consumer rights under Portuguese and EU law are fully preserved.`,
 
-      methodology: `LUME Science · Scientific Methodology (Catalog v2.0.0)
+      methodology: `LUME Science · Scientific Methodology (Catalog v2.1.0)
 Priority primary sources: EFSA, European Commission / EUR-Lex, WHO, FAO, JECFA, PubMed systematic reviews, DGS, and ASAE.
 
 Core Rules
@@ -392,7 +392,7 @@ Correction Procedure
 • Scientific catalog updates: send verifiable primary references (EFSA, WHO, EUR-Lex, PubMed) to machadopafm@gmail.com.`,
 
       about: `LUME — read the label. see the truth.
-Version: PWA 1.0.0 · Scientific Catalog v2.0.0 (28 curated entries)
+Version: PWA 1.0.0 · Scientific Catalog v2.1.0 (95 curated entries)
 Owner: Pedro Machado (machadopafm@gmail.com)
 Official repository: https://github.com/pafm77/lume-
 Ecosystem: MACHADO 3.0 · Budget: €0 · Platforms: Android, iOS & Desktop (PWA).`
@@ -428,7 +428,7 @@ Os registos comunitários podem estar incompletos, desatualizados ou conter erro
 Licenças e Propriedade Intelectual
 Os dados de produtos provêm do Open Food Facts sob licença ODbL 1.0 (fotografias sob CC BY-SA). As marcas e embalagens pertencem aos respetivos titulares. Os direitos legais obrigatórios do consumidor em Portugal e na UE são integralmente preservados.`,
 
-    methodology: `LUME Science · Metodologia Científica (Catálogo v2.0.0)
+    methodology: `LUME Science · Metodologia Científica (Catálogo v2.1.0)
 Fontes primárias prioritárias: EFSA, Comissão Europeia / EUR-Lex, OMS, FAO, JECFA, revisões sistemáticas PubMed, DGS e ASAE.
 
 Regras Fundamentais
@@ -449,7 +449,7 @@ Procedimento de Correção
 • Correções ou atualizações científicas: envia referência primária verificável (EFSA, OMS, EUR-Lex, PubMed) para machadopafm@gmail.com.`,
 
     about: `LUME — lê o rótulo. vê a verdade.
-Versão: PWA 1.0.0 · Catálogo Científico v2.0.0 (28 fichas curadas)
+Versão: PWA 1.0.0 · Catálogo Científico v2.1.0 (95 fichas curadas)
 Responsável: Pedro Machado (machadopafm@gmail.com)
 Repositório oficial: https://github.com/pafm77/lume-
 Ecossistema: MACHADO 3.0 · Orçamento: 0 € · Plataformas: Android, iOS e Desktop (PWA).`
